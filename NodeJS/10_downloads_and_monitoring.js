@@ -1,5 +1,5 @@
 import { Builder } from "selenium-webdriver";
-import chrome from "selenium-webdriver/chrome";
+import chrome from "selenium-webdriver/chrome.js";
 import fs from "fs";
 import path from "path";
 
@@ -20,22 +20,20 @@ async function main() {
   const downloadDir = path.resolve("./downloads");
   if (!fs.existsSync(downloadDir)) fs.mkdirSync(downloadDir, { recursive: true });
 
-  const options = new chrome.Options().headless();
+  const options = new chrome.Options().addArguments("--headless");
   options.addArguments(`--window-size=1200,800`);
 
   const driver = await new Builder().forBrowser("chrome").setChromeOptions(options).build();
 
   try {
-    // create CDP session and set download behavior
-    const cdp = await driver.createCDPSession();
-    await cdp.send("Page.enable");
-    await cdp.send("Browser.setDownloadBehavior", {
+    // Use CDP to set download behavior
+    await driver.sendDevToolsCommand("Page.enable", {});
+    await driver.sendDevToolsCommand("Browser.setDownloadBehavior", {
       behavior: "allow",
       downloadPath: downloadDir,
     });
 
-    await driver.get("https://example.com");
-    // Trigger download (update selector as needed)
+    await driver.get('data:text/html,<a id="download-btn" download="example.txt" href="data:text/plain,example">Download</a>');
     const btn = await driver.findElement({ css: "#download-btn" });
     await btn.click();
 

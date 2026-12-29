@@ -1,5 +1,5 @@
 import { Builder, By, until } from "selenium-webdriver";
-import chrome from "selenium-webdriver/chrome";
+import chrome from "selenium-webdriver/chrome.js";
 
 async function retry(fn, attempts = 3, delayMs = 500) {
   let lastErr;
@@ -15,20 +15,20 @@ async function retry(fn, attempts = 3, delayMs = 500) {
 }
 
 async function main() {
-  const options = new chrome.Options().headless();
+  const options = new chrome.Options().addArguments("--headless");
   const driver = await new Builder().forBrowser("chrome").setChromeOptions(options).build();
 
   try {
-    await driver.get("https://example.com");
+    await driver.get("https://quotes.toscrape.com");
 
-    // Explicit wait: wait until element with ID 'main' is present and visible (it is just example!)
-    const locator = By.id("main");
+    // Explicit wait: wait until the heading is present and visible
+    const locator = By.css("h1");
     const el = await driver.wait(until.elementLocated(locator), 10000);
     await driver.wait(until.elementIsVisible(el), 10000);
 
     // Use retry wrapper for flaky operations
     const text = await retry(async () => {
-      const e = await driver.findElement(By.id("main"));
+      const e = await driver.findElement(By.css("h1"));
       return e.getText();
     }, 4, 500);
 

@@ -2,7 +2,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
 options = Options()
-options.headless = True
+options.add_argument("--headless")
 options.add_argument("--window-size=1280,800")
 options.add_argument("user-agent=UserAgent/1.0")
 

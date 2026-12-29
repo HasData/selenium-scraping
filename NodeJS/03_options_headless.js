@@ -1,9 +1,9 @@
 import { Builder } from "selenium-webdriver";
-import chrome from "selenium-webdriver/chrome";
+import chrome from "selenium-webdriver/chrome.js";
 
 async function main() {
   const options = new chrome.Options()
-    .headless()
+    .addArguments("--headless")
     .windowSize({ width: 1280, height: 800 })
     .addArguments("--user-agent=MyNodeSeleniumBot/1.0");
 

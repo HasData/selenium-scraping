@@ -1,17 +1,16 @@
 import { Builder } from "selenium-webdriver";
-import chrome from "selenium-webdriver/chrome";
+import chrome from "selenium-webdriver/chrome.js";
 
 async function main() {
-  const options = new chrome.Options().headless();
+  const options = new chrome.Options().addArguments("--headless");
   const driver = await new Builder().forBrowser("chrome").setChromeOptions(options).build();
 
   try {
     // Enable CDP (Chrome DevTools Protocol)
-    const cdp = await driver.createCDPSession();
-    await cdp.send("Network.enable");
+    await driver.sendDevToolsCommand("Network.enable", {});
 
     // Block selected resource types
-    await cdp.send("Network.setBlockedURLs", {
+    await driver.sendDevToolsCommand("Network.setBlockedURLs", {
       urls: ["*.png", "*.jpg", "*.jpeg", "*.gif", "*.woff2", "*.css"],
     });
 

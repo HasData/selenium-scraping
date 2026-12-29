@@ -25,7 +25,7 @@ def make_payload(url):
         "url": url,
         "proxyType": "datacenter",
         "proxyCountry": "US",
-        "js_rendering": True,
+        "jsRendering": True,
         "aiExtractRules": {
             "companyName": {"description": "Company name", "type": "string"},
             "email": {"description": "Email addresses", "type": "string"}

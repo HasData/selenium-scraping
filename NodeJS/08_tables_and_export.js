@@ -1,14 +1,14 @@
 import { Builder, By } from "selenium-webdriver";
-import chrome from "selenium-webdriver/chrome";
+import chrome from "selenium-webdriver/chrome.js";
 import fs from "fs";
 
 async function main() {
-  const driver = await new Builder().forBrowser("chrome").setChromeOptions(new chrome.Options().headless()).build();
+  const driver = await new Builder().forBrowser("chrome").setChromeOptions(new chrome.Options().addArguments("--headless")).build();
 
   try {
-    await driver.get("https://example.com");
+    await driver.get("https://www.w3schools.com/html/html_tables.asp");
 
-    const rows = await driver.findElements(By.css("tr"));
+    const rows = await driver.findElements(By.css("#customers tr"));
     const data = [];
 
     for (let i = 1; i < rows.length; i++) {

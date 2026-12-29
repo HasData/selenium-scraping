@@ -1,6 +1,6 @@
 # Selenium Scraping Examples (Python & Node.js)
 
-![Python 3.7 or newer badge](https://img.shields.io/badge/python-3.7+-blue) ![Node.js 18 or newer badge](https://img.shields.io/badge/node.js-18+-green) ![Selenium 4.36 badge](https://img.shields.io/badge/selenium-4.36+-blueviolet)
+![Python 3.10 or newer badge](https://img.shields.io/badge/python-3.10+-blue) ![Node.js 22.12 or newer badge](https://img.shields.io/badge/node.js-22.12+-green) ![Selenium 4.36 badge](https://img.shields.io/badge/selenium-4.36+-blueviolet)
 
 [![HasData, the web scraping API some examples call](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-using-selenium-python&utm_content=selenium-scraping-readme)
 
@@ -23,17 +23,19 @@ It covers everything from driver setup, navigation, waits, element extraction, d
 
 ## Requirements
 
-- **Python 3.8+**  
-- **pip**  
-- **Node.js 18+**  
-- **npm** or **yarn**
+Use Python 3.10+ or Node.js 22.12+ and install Chrome. Run these commands from the repository root for your language.
 
+```bash
+python -m pip install selenium requests aiohttp
+python Python/04_options_headless.py
+```
 
-## Requirements
+```bash
+npm install selenium-webdriver
+node NodeJS/03_options_headless.js
+```
 
-- **Node.js 18+**
-- **npm** or **yarn**
-
+For Python example 23, set `api_key` in the script before running it. Python examples 20 to 22 require Selenium Wire, a running Selenium Grid and scrapy-selenium respectively. Node.js example 11 requires a proxy.
 
 ## Project Structure
 
@@ -42,7 +44,7 @@ The two folders mirror each other where the topic allows it.
 ```
 selenium-scraping/
 │
-├── python/
+├── Python/
 │   ├── 01_install_selenium.md
 │   ├── 02_driver_initialization.py
 │   ├── 03_context_manager.py
@@ -67,8 +69,8 @@ selenium-scraping/
 │   ├── 22_scrapy_integration.py
 │   └── 23_hasdata_async_example.py
 │
-├── nodejs/
-│   ├── 01_install_selenium.md
+├── NodeJS/
+│   ├── 01_install_puppeteer.md
 │   ├── 02_launch_browser.js
 │   ├── 03_options_headless.js
 │   ├── 04_block_resources_cdp.js
@@ -83,11 +85,11 @@ selenium-scraping/
 └── README.md
 ```
 
-Every script runs on its own.
+In Python example 02, run only the block for the browser you have installed.
 
 ## Python Selenium Examples
 
-All examples use **selenium 4+**:
+The browser examples use **selenium 4+**:
 
 | Script | What it does |
 |---|---|
@@ -122,18 +124,18 @@ All examples use **selenium-webdriver**:
 
 | Script | What it does |
 |---|---|
-| `02_driver_initialization.js` | Chrome/Firefox drivers |
+| `02_launch_browser.js` | Chrome driver |
 | `03_options_headless.js` | headless mode, options, window size |
 | `04_block_resources_cdp.js` | CDP commands to block images/fonts |
 | `05_navigation_and_locators.js` | get, click, locators |
-| `06_shadow_dom.js` | access shadow DOM via JS execution |
+| `06_shadow_dom.js` | access shadow DOM via getShadowRoot() |
 | `07_data_extraction.js` | text, attributes extraction |
 | `08_tables_and_export.js` | build CSV/JSON from scraped data |
-| `09_waits_and_retry.js` | implicit/explicit waits and retry |
+| `09_waits_and_retry.js` | explicit waits and retry |
 | `10_downloads_and_monitoring.js` | download handling |
 | `11_proxy_and_stealth.js` | proxies, stealth patterns |
 
-The Node side leans on Puppeteer-style CDP where Selenium bindings lag.
+Examples 04 and 10 use Chrome DevTools Protocol commands through Selenium.
 
 ## Studies
 
@@ -155,11 +157,11 @@ These examples are for **educational purposes** only. Learn more about [the lega
 * Use context managers in Python to avoid leftover browser processes.
 * CDP features work best with Chrome/Chromium.
 * For large-scale scraping, consider Selenium Grid or Scrapy integration.
-* All code is ready to run, adapt the snippets to your own scraping tasks.
+* Adapt the snippets to your own scraping tasks.
 
 ## 📎 More Resources
 
 * [The Complete Guide to Web Scraping with Selenium in Python](https://hasdata.com/blog/web-scraping-using-selenium-python?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-using-selenium-python&utm_content=selenium-scraping-readme), the tutorial these scripts follow
-* [Join the community on Discord](https://discord.com/invite/QeuPtWpkAt)
+* [Join the community on Discord](https://hasdata.com/join-discord)
 
 * [Star this repo if helpful ⭐](#)

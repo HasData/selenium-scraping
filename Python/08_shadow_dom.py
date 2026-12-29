@@ -2,12 +2,12 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 with webdriver.Chrome() as driver:
-    driver.get("https://shop.polymer-project.org/")
+    driver.get("https://the-internet.herokuapp.com/shadowdom")
 
     # Access shadow root using JavaScript
-    host = driver.find_element(By.CSS_SELECTOR, "shop-app")
+    host = driver.find_element(By.CSS_SELECTOR, "my-paragraph")
     shadow_root = driver.execute_script("return arguments[0].shadowRoot", host)
 
     # Now find element inside shadow DOM
-    shop_title = shadow_root.find_element(By.CSS_SELECTOR, "app-header h1")
-    print(shop_title.text)
+    slot = shadow_root.find_element(By.CSS_SELECTOR, "slot")
+    print("Found element inside shadow DOM:", slot.tag_name)

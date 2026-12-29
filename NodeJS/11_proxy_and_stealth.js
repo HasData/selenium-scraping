@@ -1,7 +1,7 @@
 // nodejs/11_proxy_and_stealth.js
 import { Builder, By } from "selenium-webdriver";
-import chrome from "selenium-webdriver/chrome";
-import proxy from "selenium-webdriver/proxy";
+import chrome from "selenium-webdriver/chrome.js";
+import proxy from "selenium-webdriver/proxy.js";
 
 async function applyBasicStealth(driver) {
   // remove navigator.webdriver and set some common properties
@@ -18,7 +18,7 @@ async function main() {
   // Example proxy (host:port). For proxies with auth, use a proxy tool or extension.
   const proxyHost = "127.0.0.1:3128";
 
-  const options = new chrome.Options().headless();
+  const options = new chrome.Options().addArguments("--headless");
   options.addArguments("--window-size=1280,800");
   options.addArguments("--disable-blink-features=AutomationControlled");
     // Get the latest User-Agents here:
