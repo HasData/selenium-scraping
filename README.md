@@ -7,6 +7,10 @@
 This repo contains working **Selenium examples** for web scraping in **Python** and **Node.js**.  
 It covers everything from driver setup, navigation, waits, element extraction, downloads, network/proxy management, to scaling strategies (Grid) and async scraping.
 
+`23_hasdata_async_example.py` sends concurrent requests to the [HasData Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-using-selenium-python&utm_content=selenium-scraping-readme-link) and reads the extracted fields from `aiResponse`.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-using-selenium-python&utm_content=selenium-scraping-readme-link) · [AI extraction documentation](https://docs.hasdata.com/apis/web-scraping-api/llm-extraction?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-using-selenium-python&utm_content=selenium-scraping-readme-link)
+
 ## Table of Contents
 
 1. [Requirements](#requirements)  
