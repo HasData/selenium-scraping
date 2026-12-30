@@ -16,7 +16,7 @@ Per run: cold start (driver constructor), time to element (get + explicit wait),
 RSS of the whole browser process tree after load, and bytes transferred per the
 Resource Timing API. Separately, one sannysoft check per relevant config counts
 failed detector rows. Target page: scrapethissite.com/pages/simple/ (a scraping
-sandbox). Writes study/config_bench.json incrementally.
+sandbox). Writes config_bench.json next to this script, incrementally.
 """
 import json
 import pathlib
@@ -32,8 +32,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-S = pathlib.Path(__file__).resolve().parent.parent / "study"
-S.mkdir(parents=True, exist_ok=True)
+S = pathlib.Path(__file__).resolve().parent
 OUT = S / "config_bench.json"
 URL = "https://www.scrapethissite.com/pages/simple/"
 WAIT_SEL = ".country"

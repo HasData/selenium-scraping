@@ -8,6 +8,7 @@ Results saved to scroll_bench_results.md
 """
 import time
 import json
+import pathlib
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
@@ -203,7 +204,7 @@ if __name__ == "__main__":
 
     md = build_markdown(results)
 
-    out = "blog-audit/posts/scroll-page-using-selenium-python/scripts/scroll_bench_results.md"
+    out = pathlib.Path(__file__).with_name("scroll_bench_results.md")
     with open(out, "w", encoding="utf-8") as f:
         f.write(md)
 

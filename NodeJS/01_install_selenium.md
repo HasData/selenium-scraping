@@ -1,6 +1,6 @@
-## Install Selenium WebDriver for Node.js (2025)
+## Install Selenium WebDriver for Node.js
 
-This guide shows how to set up Selenium for Node.js 18+ with **automatic driver management**.
+This guide shows how to set up Selenium for Node.js 22.23.4+ (or 24.22.1+) with **automatic driver management**.
 
 ### Step 1: Initialize your project
 

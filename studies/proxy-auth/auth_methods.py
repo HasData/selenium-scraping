@@ -1,10 +1,10 @@
 """Which proxy-authentication methods actually work in Selenium 4 with current Chrome.
 
-Starts a local proxy that demands Basic auth, then drives Chrome through it six ways and records
+Starts a local proxy that demands Basic auth, then drives Chrome through it five ways and records
 what happens. Every method is tried headed and headless so the table can say where each one breaks.
 
 Run: python auth_methods.py            (add --headless-only or --headed-only to shorten)
-Writes study/auth_methods.json and prints the table.
+Writes auth_methods.json next to this script and prints the table.
 """
 import argparse
 import json
@@ -18,8 +18,7 @@ import time
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = pathlib.Path(__file__).resolve().parent
-STUDY = HERE.parent / "study"
-STUDY.mkdir(parents=True, exist_ok=True)
+STUDY = HERE
 
 HOST, PORT = "127.0.0.1", 8899
 USER, PASSWORD = "scraper", "s3cret"

@@ -3,7 +3,7 @@
 Installs selenium-wire into a fresh venv (so its pins cannot touch the main
 environment), records what pip resolves, then tries to import it and drive one
 request through its proxy layer with the current Chrome. Also records the GitHub
-archive status. Writes study/wire_check.json.
+archive status. Writes wire_check.json next to this script.
 """
 import json
 import pathlib
@@ -11,8 +11,7 @@ import subprocess
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-S = pathlib.Path(__file__).resolve().parent.parent / "study"
-S.mkdir(parents=True, exist_ok=True)
+S = pathlib.Path(__file__).resolve().parent
 VENV = pathlib.Path(__file__).resolve().parent / ".wire-venv"
 py = VENV / "Scripts" / "python.exe"
 

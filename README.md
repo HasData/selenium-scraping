@@ -1,6 +1,6 @@
 # Selenium Scraping Examples (Python & Node.js)
 
-![Python 3.10 or newer badge](https://img.shields.io/badge/python-3.10+-blue) ![Node.js 22.12 or newer badge](https://img.shields.io/badge/node.js-22.12+-green) ![Selenium 4.36 badge](https://img.shields.io/badge/selenium-4.36+-blueviolet)
+![Python 3.10 or newer badge](https://img.shields.io/badge/python-3.10+-blue) ![Node.js 22.23.4 or newer badge](https://img.shields.io/badge/node.js-22.23.4+-green) ![Selenium 4.36 badge](https://img.shields.io/badge/selenium-4.36+-blueviolet)
 
 [![HasData, the web scraping API some examples call](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-using-selenium-python&utm_content=selenium-scraping-readme)
 
@@ -23,7 +23,7 @@ It covers everything from driver setup, navigation, waits, element extraction, d
 
 ## Requirements
 
-Use Python 3.10+ or Node.js 22.12+ and install Chrome. Run these commands from the repository root for your language.
+Use Python 3.10+ or Node.js 22.23.4+ (or 24.22.1+) and install Chrome. Run these commands from the repository root for your language.
 
 ```bash
 python -m pip install selenium requests aiohttp
@@ -35,7 +35,7 @@ npm install selenium-webdriver
 node NodeJS/03_options_headless.js
 ```
 
-For Python example 23, set `api_key` in the script before running it. Python examples 20 to 22 require Selenium Wire, a running Selenium Grid and scrapy-selenium respectively. Node.js example 11 requires a proxy.
+For Python example 23, set `api_key` in the script before running it. Python example 20 sends its last request through a proxy at `127.0.0.1:8000`, example 21 needs a running Selenium Grid, and example 22 needs Scrapy (`python -m pip install scrapy`, then `scrapy runspider Python/22_scrapy_integration.py`). Node.js example 11 requires a proxy.
 
 ## Project Structure
 
@@ -70,7 +70,7 @@ selenium-scraping/
 │   └── 23_hasdata_async_example.py
 │
 ├── NodeJS/
-│   ├── 01_install_puppeteer.md
+│   ├── 01_install_selenium.md
 │   ├── 02_launch_browser.js
 │   ├── 03_options_headless.js
 │   ├── 04_block_resources_cdp.js
@@ -82,6 +82,12 @@ selenium-scraping/
 │   ├── 10_downloads_and_monitoring.js
 │   └── 11_proxy_and_stealth.js
 │
+├── studies/
+│   ├── config-cost/
+│   ├── proxy-auth/
+│   └── scrolling/
+│
+├── banner.png
 └── README.md
 ```
 
@@ -111,9 +117,9 @@ The browser examples use **selenium 4+**:
 | `17_sessions_and_auth.py` | login and cookies |
 | `18_downloads_and_monitoring.py` | auto-download, monitor completion |
 | `19_debugging_and_logging.py` | screenshots, logs |
-| `20_network_and_proxy.py` | CDP, Selenium Wire, proxies |
+| `20_network_and_proxy.py` | CDP blocking, network log, proxies |
 | `21_grid_examples.py` | Selenium Grid remote driver examples |
-| `22_scrapy_integration.py` | scrapy-selenium integration |
+| `22_scrapy_integration.py` | Scrapy with a Selenium downloader middleware |
 | `23_hasdata_async_example.py` | async scraping example |
 
 ---
@@ -141,7 +147,7 @@ Examples 04 and 10 use Chrome DevTools Protocol commands through Selenium.
 
 The `studies/` folder holds three measurements from our article work, each with the script and its raw results.
 
-`studies/proxy-auth/` drives Chrome through a local Basic-auth proxy six different ways, headed and headless, and records where each route breaks (Selenium 4.47, the JSON carries the verdict per method). The short version is that most classic recipes fail in headless mode, which is exactly why the article walks through the ones that hold.
+`studies/proxy-auth/` drives Chrome through a local Basic-auth proxy five different ways and records where each route breaks (Selenium 4.47, headless, the JSON carries the verdict per method; selenium-wire was not installed for that run, so its row is an import error rather than a measurement). The short version is that most classic recipes fail in headless mode, which is exactly why the article walks through the ones that hold.
 
 `studies/config-cost/` prices eight Selenium configurations on one scenario, 20 runs each. Headless saves half a second to element against headed (2.35 s vs 2.91 s median), CDP blocking cuts transfer from 317 KB to 272 KB, and `undetected-chromedriver` pays 8.8 s cold start against 1.4 s for plain Chrome. The sannysoft rows land at 1 failed headed, 4 headless, 3 for `undetected-chromedriver`.
 
@@ -164,4 +170,4 @@ These examples are for **educational purposes** only. Learn more about [the lega
 * [The Complete Guide to Web Scraping with Selenium in Python](https://hasdata.com/blog/web-scraping-using-selenium-python?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-using-selenium-python&utm_content=selenium-scraping-readme), the tutorial these scripts follow
 * [Join the community on Discord](https://hasdata.com/join-discord)
 
-* [Star this repo if helpful ⭐](#)
+* [Star this repo if helpful ⭐](https://github.com/HasData/selenium-scraping)
